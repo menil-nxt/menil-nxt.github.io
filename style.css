@@ -1584,6 +1584,16 @@ body.list-view .project-footer {
     padding-inline: var(--sp-2);
   }
 
+  /* Collapse 12-col grids to 1fr on mobile so 11x48px gaps never overflow */
+  .hero-bottom-grid,
+  .section-intro-grid,
+  .about-layout,
+  .contact-layout,
+  .cs-grid {
+    grid-template-columns: 1fr;
+    gap: var(--sp-3);
+  }
+
   /* Prevent any grid/flex child from forcing horizontal overflow */
   .hero-bottom-grid > *,
   .section-intro-grid > *,
@@ -1591,6 +1601,7 @@ body.list-view .project-footer {
   .contact-layout > *,
   .inspector-body > *,
   .cs-grid > * {
+    grid-column: 1 / -1;
     min-width: 0;
     max-width: 100%;
   }
@@ -1950,10 +1961,8 @@ body.list-view .project-footer {
   }
 
   .cs-next-bar {
-    position: sticky;
-    bottom: 0;
-    background: var(--bg);
-    padding: var(--sp-2) 0;
+    position: static;
+    padding: var(--sp-3) 0;
     margin-top: var(--sp-4);
   }
 
